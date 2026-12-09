@@ -206,7 +206,7 @@
     <a href="https://dashboard.hugobot.net/" target="_blank" rel="noopener noreferrer">Dashboard</a>
     <a href="/docs">Documentation</a>
     <a href="/terms">Terms of Service</a>
-    <a href="https://discord.gg/WNZVCcjh6a" target="_blank" rel="noopener noreferrer">Support Server</a>
+    <a href="https://hugobot.net/discord" target="_blank" rel="noopener noreferrer">Support Server</a>
     <a href="https://patreon.com/HugoBot" target="_blank" rel="noopener noreferrer">Patreon</a>
   </nav>
 
@@ -306,7 +306,7 @@
     <section id="content">
       <h2>3. Messages, DMs, Media &amp; Voice</h2>
       <ul>
-        <li><strong>Regular messages:</strong> Hugo reads message content and metadata when needed for commands, XP, autoresponses, sticky messages, autothreads, reputation, starboard, AutoMod, honeypot, moderation, and logging. Full ordinary chat messages are not intentionally copied into Hugo's primary database. Discord.js's in-memory cache is limited to 200 messages per channel but has no time-based message sweeper in Hugo, so an inactive channel's cached messages can remain until count-based eviction or process restart. Separately, AutoMod can retain full and normalized message content in memory for up to 24 hours, capped at 50 messages per user per server, to evaluate repeated-message rules.</li>
+        <li><strong>Regular messages:</strong> Hugo reads message content and metadata when needed for commands, XP, autoresponses, sticky messages, autothreads, reputation, starboard, AutoMod, decoy, moderation, and logging. Full ordinary chat messages are not intentionally copied into Hugo's primary database. Discord.js's in-memory cache is limited to 200 messages per channel but has no time-based message sweeper in Hugo, so an inactive channel's cached messages can remain until count-based eviction or process restart. Separately, AutoMod can retain full and normalized message content in memory for up to 24 hours, capped at 50 messages per user per server, to evaluate repeated-message rules.</li>
         <li><strong>Content you submit to a feature:</strong> reminders, custom responses, announcements, QOTD pitches, templates, moderation reasons, configuration text, and similar content are stored because the feature cannot work without them.</li>
         <li><strong>Discord logs and reposts:</strong> if a server enables logging, Hugo can post message edits/deletions, message content, attachment copies, AutoMod previews and trigger details, CAPTCHA failures, member/role/channel/thread events, and moderation data to Discord. Starboard posts, confessions, suggestions, QOTD posts, and configured messages also live on Discord. Discord and the server's channel permissions and retention practices apply to those copies.</li>
         <li><strong>Direct messages:</strong> Hugo can send configured role, reminder, moderation, or owner DMs. A DM received by the bot can enter Discord.js's in-memory message cache before Hugo ignores it, under the same count-based cache and restart behavior described above, but no Hugo feature intentionally copies received DM content into the database or a log channel.</li>
@@ -401,7 +401,7 @@
 
     <section id="contact">
       <h2>12. Contact</h2>
-      <p>For privacy questions or requests, contact <strong>glefs</strong> on Discord or use Hugo's <a href="https://discord.gg/WNZVCcjh6a" target="_blank" rel="noopener noreferrer">support server</a>.</p>
+      <p>For privacy questions or requests, contact <strong>glefs</strong> on Discord or use Hugo's <a href="https://hugobot.net/discord" target="_blank" rel="noopener noreferrer">support server</a>.</p>
     </section>
   </main>
 

@@ -587,7 +587,7 @@
 			<a href="https://dashboard.hugobot.net/" target="_blank" rel="noopener noreferrer">Dashboard</a>
 			<a href="/terms">Terms of Service</a>
 			<a href="/privacy">Privacy Policy</a>
-			<a href="https://discord.gg/WNZVCcjh6a" target="_blank" rel="noopener noreferrer">Support Server</a>
+			<a href="https://hugobot.net/discord" target="_blank" rel="noopener noreferrer">Support Server</a>
 			<a href="https://patreon.com/HugoBot" target="_blank" rel="noopener noreferrer">Patreon</a>
 		</nav>
 
@@ -665,7 +665,7 @@
 							<li><a href="#everyday-moderation">Everyday moderation &amp; jail</a></li>
 							<li><a href="#automod">AutoMod</a></li>
 							<li><a href="#warnings">Warnings</a></li>
-							<li><a href="#honeypot">Honeypot</a></li>
+							<li><a href="#honeypot">Decoy</a></li>
 							<li><a href="#account-age">Account age</a></li>
 							<li><a href="#role-kick">Role Kick</a></li>
 							<li><a href="#auto-kick">Auto Kick</a></li>
@@ -691,7 +691,7 @@
 					<div class="doc-map-group">
 						<h3>Build &amp; get help</h3>
 						<ul>
-							<li><a href="#message-tools">Templates, Echo &amp; Edit</a></li>
+							<li><a href="#message-tools">Templates, Say &amp; Edit</a></li>
 							<li><a href="#custom-emoji">Custom emoji import</a></li>
 							<li><a href="#reference">Commands, dashboard &amp; support</a></li>
 						</ul>
@@ -782,7 +782,7 @@
 
 			<div class="section workflow warn">
 				<h3>Test before relying on automation</h3>
-				<p>Use <code>/emulate</code> to test announcement events. For other features, use dashboard previews where available and a small test channel before enabling broad moderation, role, or message automation.</p>
+				<p>Use <code>/simulate</code> to test announcement events. For other features, use dashboard previews where available and a small test channel before enabling broad moderation, role, or message automation.</p>
 			</div>
 		</div>
 
@@ -814,7 +814,7 @@
 			<p>Use this path only for a new server created from Hugo's <a href="https://discord.new/3HM5bbxAH5Ad" target="_blank" rel="noopener noreferrer">server template</a>. It copies a preset onboarding flow, configuration, logs, announcements, colors, schedules, and supporting assets.</p>
 			<ol class="setup-steps">
 				<li>
-					<strong>Create the server from the template.</strong> Complete this guide before reshaping the channel and role layout. The template deliberately includes two <code>#rules</code> channels and two <code>#color</code> channels: one pair is for unverified members and the other for verified members. <code>#gate</code> is the captcha channel, <code>#void</code> is the honeypot channel, and the filler channels satisfy Discord onboarding's channel and default-channel requirements.
+					<strong>Create the server from the template.</strong> Complete this guide before reshaping the channel and role layout. The template deliberately includes two <code>#rules</code> channels and two <code>#color</code> channels: one pair is for unverified members and the other for verified members. <code>#gate</code> is the captcha channel, <code>#void</code> is the decoy channel, and the filler channels satisfy Discord onboarding's channel and default-channel requirements.
 					<div class="screenshot-gallery">
 						<figure class="screenshot">
 							<img loading="lazy" decoding="async" src="docs/unverified.png" width="251" height="450" alt="The template channel list visible to an unverified member before captcha verification">
@@ -892,7 +892,7 @@
 		<p class="section-label">Access and member lifecycle</p>
 		<h2 id="messages">Messages, Templates, and Replacements</h2>
 		<div class="section">
-			<p>Many Hugo features can send custom text, embeds, titles, footers, and messages in a chosen channel. Save a reusable message with <code>/template</code> when several features should use the same wording, then see <a href="#message-tools">Templates, Echo, and Edit</a> for the message-building tools.</p>
+			<p>Many Hugo features can send custom text, embeds, titles, footers, and messages in a chosen channel. Save a reusable message with <code>/template</code> when several features should use the same wording, then see <a href="#message-tools">Templates, Say, and Edit</a> for the message-building tools.</p>
 			<p>The dashboard shows only the replacements supported by the field you are editing. Common member replacements include <code>{tag}</code>, <code>{name}</code>, and <code>{user}</code>; other values, such as an invite, role, reason, or rank, depend on the feature and event.</p>
 			<p>Some message fields support random variants. Separate alternatives with <code>~</code> so Hugo can choose a different line each time.</p>
 			<figure class="screenshot">
@@ -903,11 +903,11 @@
 
 		<h2 id="settings">Settings</h2>
 		<div class="section">
-			<p>Use <code>/settings</code> for server-wide Hugo behavior such as timezone, log name formatting, thread archive duration, and whether Hugo should resolve channels and roles by name when a saved Discord ID no longer works.</p>
+			<p>Use <code>/behavior settings</code> for server-wide Hugo behavior such as timezone, log name formatting, thread archive duration, and whether Hugo should resolve channels and roles by name when a saved Discord ID no longer works.</p>
 			<p>The <code>resolve-by-name</code> option can help when you replace a channel without reconfiguring every command that points to it. For example, duplicate <code>#general</code>, delete the old channel to wipe its history, and rename the replacement back to <code>#general</code>. Use name fallback only while the replacement has a unique, exact matching name: if duplicates exist, Hugo can attach a feature to the wrong resource. Once saved IDs have updated, turn it off unless you still need it.</p>
 			<figure class="screenshot">
 				<img loading="lazy" decoding="async" src="docs/settings.png" width="504" height="582" alt="The Hugo settings command with timezone, name format, and name-resolution options">
-				<figcaption>Use <code>/settings</code> to control server-wide Hugo behavior such as timezone, name formatting, and resolve-by-name behavior.</figcaption>
+				<figcaption>Use <code>/behavior settings</code> to control server-wide Hugo behavior such as timezone, name formatting, and resolve-by-name behavior.</figcaption>
 			</figure>
 		</div>
 
@@ -999,11 +999,11 @@
 			<p>Those are separate announcement types. If both <code>leave</code> and <code>leave-verified</code> are enabled, a verified member leaving can send both messages: one to the dedicated arrival/departure bot channel, and one to the public channel where people will actually notice.</p>
 			<p>The point is to keep quick unverified join/leave churn out of the main server chat while still welcoming people who actually verify and making real member departures visible.</p>
 			<p>Each announcement shows its supported replacements when you open it with no options. Common ones are <code>{tag}</code>, <code>{name}</code>, and <code>{user}</code>. Join and rejoin messages can also use inviter replacements such as <code>{invitertag}</code>; moderation events can use moderator, reason, and event-specific timing replacements.</p>
-			<p>Use <code>/emulate</code> to test announcement outputs without waiting for the real event to happen.</p>
+			<p>Use <code>/simulate</code> to test announcement outputs without waiting for the real event to happen.</p>
 			<div class="screenshot-gallery">
 				<figure class="screenshot">
-					<img loading="lazy" decoding="async" src="docs/emulate.png" width="724" height="385" alt="The Hugo emulate command used to preview an announcement event">
-					<figcaption>Use <code>/emulate</code> before relying on a live join, leave, or moderation event.</figcaption>
+					<img loading="lazy" decoding="async" src="docs/emulate.png" width="724" height="385" alt="Example messages from an announcement simulation in Hugo">
+					<figcaption>Use <code>/simulate</code> before relying on a live join, leave, or moderation event.</figcaption>
 				</figure>
 				<figure class="screenshot">
 					<img loading="lazy" decoding="async" src="docs/leave.png" width="327" height="276" alt="The regular Hugo leave announcement configured for a bot channel">
@@ -1055,17 +1055,17 @@
 
 		<h2 id="auto-responses">Auto Responses</h2>
 		<div class="section">
-			<p>Use <code>/autoresponse</code> when Hugo should respond automatically to messages that match a trigger. This is useful for common questions, rule reminders, keyword replies, or deleting repeated nuisance phrases after answering them.</p>
-			<p>Use <code>/autoresponse add</code> to create a named response with trigger text, a response message or saved template, and optional behavior such as replying to the message, deleting the trigger message, limiting it to one channel, using regex, requiring an exact match, or making the trigger case-sensitive. A delete-trigger entry needs <code>Manage Messages</code> in that channel; test regex and delete-trigger entries in a private channel first.</p>
-			<p>Use <code>/autoresponse settings</code> to turn the whole feature on before using <code>/autoresponse add</code>. This allows you to disable all autoresponses at once later.</p>
+			<p>Use <code>/textresponse</code> for plain-text triggers or <code>/regexresponse</code> for regular-expression patterns. Both can answer common questions, post rule reminders, or respond to matching phrases automatically.</p>
+			<p>Add a named response with trigger text and a message or saved template. You can reply to or delete the triggering message, limit the response to a channel, and choose exact or case-sensitive matching. Deleting a trigger needs <code>Manage Messages</code> in that channel; test regular expressions and deletion in a private channel first.</p>
+			<p>Each response feature has its own settings and entries, so you can enable or disable text and regex responses independently.</p>
 			<div class="screenshot-gallery">
 				<figure class="screenshot">
 					<img loading="lazy" decoding="async" src="docs/autoresponse.png" width="258" height="447" alt="Hugo autoresponse command overview">
-					<figcaption>Use <code>/autoresponse</code> to manage automatic replies for matching messages.</figcaption>
+					<figcaption>Use text or regex responses to manage automatic replies for matching messages.</figcaption>
 				</figure>
 				<figure class="screenshot">
 					<img loading="lazy" decoding="async" src="docs/autoresponseadd.png" width="310" height="600" alt="Hugo autoresponse add command setup">
-					<figcaption>Use <code>/autoresponse add</code> to set the trigger, response, and optional matching behavior.</figcaption>
+					<figcaption>Add a response to set the trigger, message, and optional matching behavior.</figcaption>
 				</figure>
 			</div>
 		</div>
@@ -1089,7 +1089,7 @@
 		<h2 id="bump-reminder">Bump Reminder</h2>
 		<div class="section">
 			<p>Use <code>/bump</code> for Disboard bump reminders. When Disboard posts its successful bump confirmation, Hugo can send your configured bump message immediately and schedule a reminder two hours later in the same channel.</p>
-			<p>Use the <code>enable</code> option on <code>/bump</code> to turn the feature on or off, <code>bump</code> to set the message sent after a successful bump, and <code>remind</code> to set the reminder message that tells members it is time to bump again.</p>
+			<p>Use the <code>enable</code> option on <code>/bump settings</code> to turn the feature on or off, <code>bump</code> to set the message sent after a successful bump, and <code>remind</code> to set the reminder message that tells members it is time to bump again.</p>
 			<p>You can make the bump and reminder messages use random variants by separating them with <code>~</code>, for example: <code>It's time to /bump the server again! ~ Bump time. ~ Please /bump the server when you can.</code></p>
 			<div class="screenshot-gallery">
 				<figure class="screenshot">
@@ -1105,8 +1105,8 @@
 
 		<h2 id="auto-thread">Auto Thread</h2>
 		<div class="section">
-			<p>Use <code>/autothread</code> for feed-style channels such as <code>#memes</code>, <code>#selfies</code>, art, clips, or screenshots. For each channel, choose whether text-only posts and media or link posts should create a thread, be deleted, or be left alone. By default, Hugo deletes text-only posts and creates a thread for media or link posts.</p>
-			<p>Threads keep replies attached to the original post, so members can react and discuss without burying the next post in the channel feed. If you choose a delete action, Hugo needs <code>Manage Messages</code> in that channel.</p>
+			<p>Use <code>/autothread</code> for feed-style channels such as <code>#memes</code>, <code>#selfies</code>, art, clips, or screenshots. It creates a thread for new messages in each configured channel. Use <code>/autodelete</code> separately if you want to remove selected message types before threads are created.</p>
+			<p>Threads keep replies attached to the original post, so members can react and discuss without burying the next post in the channel feed. Auto Delete needs <code>Manage Messages</code> in channels where it deletes messages.</p>
 			<p>Use <code>/autothread settings</code> to enable automatic threads and set the default thread title or thread message. This allows you to disable all automatic threads later without using <code>/autothread remove</code>. Per-channel entries can still override the defaults.</p>
 			<div class="screenshot-gallery">
 				<figure class="screenshot">
@@ -1147,7 +1147,7 @@ About Me:</pre>
 		<div class="section">
 			<p>Use <code>/voicegen</code> to turn a voice channel into a generator. When a member joins that generator channel, Hugo creates a temporary personal voice channel for them, moves them into it, and deletes the spawned channel again once it is empty.</p>
 			<p>Use <code>/voicegen settings</code> to enable voice generators before using <code>/voicegen add</code>. This allows you to disable all voice generators later without using <code>/voicegen remove</code> or <code>/voicegen disable</code> on all of them.</p>
-			<p>Discord calls the parent "folder" a category. Spawned channels are created under the same parent category as the generator channel, so they inherit that category's permissions. Hugo also copies the generator channel's user limit and bitrate, then places the new channel right after the generator.</p>
+			<p>Discord calls the parent "folder" a category. Spawned channels are created under the same parent category as the generator. Hugo copies the generator's explicit permission overwrites, user limit, and bitrate, then places the new channel right after it. When the generator has no explicit overwrites, the new channel inherits its category permissions.</p>
 			<p>Use <code>/voicename</code> to let the owner of a spawned channel rename it. Only the user who generated that channel can rename it, and Discord may rate-limit repeated voice channel renames.</p>
 			<div class="screenshot-gallery">
 				<figure class="screenshot">
@@ -1240,12 +1240,12 @@ About Me:</pre>
 
 		<h2 id="auto-kick">Auto Kick</h2>
 		<div class="section">
-			<p>Use <code>/autokick</code> when you want new joins to prove they are active by sending a minimum number of messages within a set time. If they do not hit the required message count before the timer expires, Hugo can kick or ban them with your configured reason.</p>
-			<p>Hugo starts tracking new joins while <code>/autokick</code> is enabled. When you enable it, Hugo also begins tracking current members who joined within the configured time window; it does not reconstruct messages sent before tracking began.</p>
+			<p>Use <code>/lurkerkick</code> when you want new joins to prove they are active by sending a minimum number of messages within a set time. If they do not hit the required message count before the timer expires, Hugo can kick or ban them with your configured reason.</p>
+			<p>Hugo starts tracking new joins while <code>/lurkerkick</code> is enabled. When you enable it, Hugo also begins tracking current members who joined within the configured time window; it does not reconstruct messages sent before tracking began.</p>
 			<p class="risk-note"><strong>Test the threshold and window first.</strong> This feature can kick or ban members who do not meet the activity requirement, including recent members already in the server when you turn it on.</p>
 			<figure class="screenshot">
 				<img loading="lazy" decoding="async" src="docs/autokick.png" width="310" height="321" alt="Hugo autokick command overview">
-				<figcaption>Use <code>/autokick</code> to set the message requirement, time window, and punishment for inactive new joins.</figcaption>
+				<figcaption>Use <code>/lurkerkick</code> to set the message requirement, time window, and punishment for inactive new joins.</figcaption>
 			</figure>
 		</div>
 
@@ -1308,30 +1308,30 @@ About Me:</pre>
 			</div>
 		</div>
 
-		<h2 id="honeypot">Honeypot</h2>
+		<h2 id="honeypot">Decoy</h2>
 		<div class="section">
-			<p>Use <code>/honeypot</code> for trap channels that real members should not be using. If a non-bot user sends a message in one of those channels, Hugo attempts to delete it, then kicks or bans the member according to your settings.</p>
-			<p>Use <code>/honeypot settings</code> to enable the feature, choose kick or ban mode, and set the moderation reason. Use <code>/honeypot add</code> to add trap channels and optionally post a bait message, then use <code>/honeypot remove</code> and <code>/honeypot list</code> to manage the channel list.</p>
+			<p>Use <code>/decoy</code> for trap channels that real members should not be using. If a non-bot user sends a message in one of those channels, Hugo attempts to delete it, then kicks or bans the member according to your settings.</p>
+			<p>Use <code>/decoy settings</code> to enable the feature, choose kick or ban mode, and set the moderation reason. Use <code>/decoy add</code> to add trap channels and optionally post a bait message, then use <code>/decoy remove</code> and <code>/decoy list</code> to manage the channel list.</p>
 			<p>This is useful for catching bots or raiders that blindly post in every visible channel. Hugo needs <code>Kick Members</code> in kick mode or <code>Ban Members</code> in ban mode, plus role hierarchy over the target. Give Hugo <code>Manage Messages</code> if you also want trap posts deleted; enforcement can still run if deletion fails.</p>
-			<p class="risk-note"><strong>Keep honeypots genuinely off-limits.</strong> A visible trap that a real member could reasonably think they may use is a bad moderation setup. Test permissions and the consequence with a staff account first.</p>
+			<p class="risk-note"><strong>Keep decoys genuinely off-limits.</strong> A visible trap that a real member could reasonably think they may use is a bad moderation setup. Test permissions and the consequence with a staff account first.</p>
 			<div class="screenshot-gallery">
 				<figure class="screenshot">
-					<img loading="lazy" decoding="async" src="docs/honeypot.png" width="324" height="228" alt="Hugo honeypot command overview">
-					<figcaption>Use <code>/honeypot</code> to manage trap channels that should never be posted in by real members.</figcaption>
+					<img loading="lazy" decoding="async" src="docs/honeypot.png" width="324" height="228" alt="Hugo decoy command overview">
+					<figcaption>Use <code>/decoy</code> to manage trap channels that should never be posted in by real members.</figcaption>
 				</figure>
 				<figure class="screenshot">
-					<img loading="lazy" decoding="async" src="docs/honeypotsettings.png" width="300" height="244" alt="Hugo honeypot settings configuration">
-					<figcaption>Use <code>/honeypot settings</code> to enable the feature and choose whether it kicks or bans.</figcaption>
+					<img loading="lazy" decoding="async" src="docs/honeypotsettings.png" width="300" height="244" alt="Hugo decoy settings configuration">
+					<figcaption>Use <code>/decoy settings</code> to enable the feature and choose whether it kicks or bans.</figcaption>
 				</figure>
 			</div>
 			<div class="screenshot-gallery">
 				<figure class="screenshot">
-					<img loading="lazy" decoding="async" src="docs/honeypotexample.png" width="514" height="174" alt="Example Hugo honeypot trap channel setup">
+					<img loading="lazy" decoding="async" src="docs/honeypotexample.png" width="514" height="174" alt="Example Hugo decoy trap channel setup">
 					<figcaption>Trap channels can be dressed up with a bait message so bots or raiders reveal themselves by posting there.</figcaption>
 				</figure>
 				<figure class="screenshot">
-					<img loading="lazy" decoding="async" src="docs/honeypotban.png" width="594" height="81" alt="Hugo honeypot configuration using ban mode">
-					<figcaption>Switch honeypot to ban mode when you want the trap to remove offenders more aggressively.</figcaption>
+					<img loading="lazy" decoding="async" src="docs/honeypotban.png" width="594" height="81" alt="Hugo decoy configuration using ban mode">
+					<figcaption>Switch decoy to ban mode when you want the trap to remove offenders more aggressively.</figcaption>
 				</figure>
 			</div>
 		</div>
@@ -1633,8 +1633,8 @@ About Me:</pre>
 		<h2 id="birthdays">Birthdays</h2>
 		<div class="section">
 			<p>Users can set their birthday with <code>/birthday</code>. They can choose the day and month, optionally add a birth year if they want Hugo to show their age, and enable or disable birthday announcements for themselves.</p>
-			<p>Use <code>/birthdays settings</code> to turn birthday announcements on or off and control the announcement channel, birthday messages with or without age, optional birthday threads, thread messages, and embed title or footer text. Birthday announcements follow the server timezone configured in <code>/settings</code>.</p>
-			<p>Use <code>/birthdays birthday</code> to configure the <code>/birthday</code> member command itself, including whether it is enabled, its cooldown, whether responses are ephemeral, and any level or booster requirements.</p>
+			<p>Use <code>/birthdays settings</code> to turn birthday announcements on or off and control the announcement channel, birthday messages with or without age, optional birthday threads, thread messages, and embed title or footer text. Birthday announcements follow the server timezone configured in <code>/behavior settings</code>.</p>
+			<p>Use <code>/birthdays settings</code> to configure the <code>/birthday</code> member command itself, including whether it is enabled, its cooldown, whether responses are ephemeral, and any level or booster requirements.</p>
 			<div class="screenshot-gallery">
 				<figure class="screenshot">
 					<img loading="lazy" decoding="async" src="docs/birthdayssettings.png" width="379" height="600" alt="Hugo birthdays settings">
@@ -1642,7 +1642,7 @@ About Me:</pre>
 				</figure>
 				<figure class="screenshot">
 					<img loading="lazy" decoding="async" src="docs/birthdaysbirthday.png" width="345" height="349" alt="Hugo birthdays birthday settings">
-					<figcaption>Use <code>/birthdays birthday</code> to control the birthday command.</figcaption>
+					<figcaption>Use <code>/birthdays settings</code> to control the birthday command.</figcaption>
 				</figure>
 			</div>
 			<div class="screenshot-gallery">
@@ -1715,8 +1715,8 @@ About Me:</pre>
 		<h2 id="message-tools">Message Tools</h2>
 		<div class="section">
 			<p>Use <code>/template</code> to save reusable messages and embeds. Templates are useful when multiple features should send the same polished message, or when you want to build an embed once and reuse it in automessages, autoresponses, sticky messages, or other message-based features.</p>
-			<p>Use <code>/echo</code> to send a message as Hugo. This is useful for announcements, rules, formatted embeds, or any message that should come from the bot instead of a moderator's personal account.</p>
-			<p>Use <code>/edit</code> to edit a message Hugo sent, including one created through <code>/echo</code> or another Hugo feature. That lets you fix wording or update information without deleting and reposting the message.</p>
+			<p>Use <code>/say</code> to send a message as Hugo. This is useful for announcements, rules, formatted embeds, or any message that should come from the bot instead of a moderator's personal account.</p>
+			<p>Use <code>/edit</code> to edit a message Hugo sent, including one created through <code>/say</code> or another Hugo feature. That lets you fix wording or update information without deleting and reposting the message.</p>
 			<div class="screenshot-gallery">
 				<figure class="screenshot">
 					<img loading="lazy" decoding="async" src="docs/template.png" width="331" height="400" alt="Hugo template command">
@@ -1738,7 +1738,7 @@ About Me:</pre>
 				<a href="https://dashboard.hugobot.net" target="_blank" rel="noopener noreferrer">Dashboard<span>Configure Hugo in the browser</span></a>
 				<a href="/privacy">Privacy Policy<span>What Hugo stores and why</span></a>
 				<a href="/terms">Terms of Service<span>Usage rules and availability</span></a>
-				<a href="https://discord.gg/WNZVCcjh6a" target="_blank" rel="noopener noreferrer">Support Server<span>Help, updates, and issue reports</span></a>
+				<a href="https://hugobot.net/discord" target="_blank" rel="noopener noreferrer">Support Server<span>Help, updates, and issue reports</span></a>
 			</div>
 		</div>
 		</main>
