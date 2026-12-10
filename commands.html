@@ -2455,10 +2455,6 @@
 		<div class="command-block">
 			<h3>/decay</h3>
 			<p><strong>Description:</strong> Configure XP decay after inactivity for chat and voice.</p>
-			<p>Decay needs an inactivity period, interval, loss amount, and loss type before it can remove XP.</p>
-			<p>Percentage uses the XP remaining each interval, not the original total. At 1%: 1,000 → 990 → 980 XP (9.9 rounds up to 10); 100 → 99 XP. Loss rounds up to whole XP, at least 1 XP. Flat XP subtracts the configured amount. Both stop at the lowest level.</p>
-			<p>Steady keeps the configured loss unchanged. Accelerating multiplies it by the decay step: with 5%, lose 5%, then 10%, then 15% of remaining XP; with 10 XP, lose 10, then 20, then 30 XP. Percentage loss is capped at 100% per step. Gaining XP restarts the sequence.</p>
-			<p>Reset to Default fills in a 7-day inactivity period, a 1-day interval, and a steady 1% loss down to level 0. With no further XP gains, about 97.5% is lost over 365 daily decay steps after decay starts. Rounding can empty smaller balances sooner.</p>
 			<p><strong>Subcommands:</strong></p>
 			<ul>
 				<li><code class="subcommand-name">help</code>: <span class="subcommand-description">Explain this command</span></li>
@@ -2905,7 +2901,7 @@
 		<h2>Utility Commands</h2>
 
 		<div class="command-block">
-			<h3>/emulate</h3>
+			<h3>/simulate</h3>
 			<p><strong>Description:</strong> Simulate user events to test announcement settings</p>
 			<p><strong>Subcommands:</strong></p>
 			<ul>
